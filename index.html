@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso UFCD 8985 - Princípios Legais, Base e Aplicáveis à Distribuição</title>
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #059669;
+            --accent: #7c3aed;
+            --danger: #dc2626;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            scroll-behavior: smooth;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header Styles - Only visible at top */
+        header {
+            background: white;
+            box-shadow: var(--shadow);
+            padding: 2rem 0;
+            position: relative;
+            z-index: 100;
+            margin-bottom: 2rem;
+        }
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .header-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        .header-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+        .header-info {
+            font-size: 0.875rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+        .download-btn {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            margin: 0.5rem;
+        }
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(90deg, var(--primary-dark), #1e40af);
+        }
+        /* Section Styles */
+        section {
+            margin: 4rem 0;
+            scroll-margin-top: 80px;
+        }
+        .section-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        .section-header {
+            position: relative;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+        }
+        .section-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%);
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 0.5rem;
+        }
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.9);
+            position: relative;
+            z-index: 1;
+        }
+        .section-content {
+            padding: 2rem;
+        }
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .grid-cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        @media (max-width: 768px) {
+            .grid-cols-2,
+            .grid-cols-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* Content Styles */
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        p {
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+        .highlight-box {
+            background: #dbeafe;
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin: 1.5rem 0;
+        }
+        .phase-card {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid #fcd34d;
+            margin-bottom: 1rem;
+        }
+        .phase-card:nth-child(2) {
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            border-color: #86efac;
+        }
+        .phase-card:nth-child(3) {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            border-color: #fca5a5;
+        }
+        .timeline-item {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+        }
+        .timeline-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        .timeline-year {
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid #93c5fd;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-label {
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        .trend-card {
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid #86efac;
+        }
+        .trend-card:nth-child(2) {
+            background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+            border-color: #c4b5fd;
+        }
+        .trend-card:nth-child(3) {
+            background: linear-gradient(135deg, #ffedd5, #fed7aa);
+            border-color: #fdba74;
+        }
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--light-gray);
+        }
+        .market-item {
+            text-align: center;
+        }
+        .market-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+        }
+        .market-item:nth-child(2) .market-icon {
+            background: var(--secondary);
+        }
+        .market-item:nth-child(3) .market-icon {
+            background: var(--accent);
+        }
+        .market-item:nth-child(4) .market-icon {
+            background: var(--danger);
+        }
+        .market-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        /* Form Styles */
+        .form-section {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-lg);
+            padding: 2rem;
+            margin: 3rem 0;
+        }
+        .form-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        .form-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--light-gray);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .submit-btn {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            transition: var(--transition);
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .alert {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            text-align: center;
+            font-weight: 500;
+        }
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+        /* Quiz Styles */
+        .quiz-section {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-lg);
+            padding: 2rem;
+            margin: 3rem 0;
+            position: relative;
+        }
+        .quiz-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .quiz-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+        .start-quiz-container {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: #f8fafc;
+            border-radius: 0.75rem;
+            border: 2px dashed #3b82f6;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .start-quiz-btn {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+            position: relative;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7);
+        }
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(37, 99, 235, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+            }
+        }
+        .start-quiz-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        .timer-container {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #fef2f2;
+            border-radius: 0.75rem;
+            border: 2px solid #ef4444;
+            display: none;
+        }
+        .timer-label {
+            font-weight: 600;
+            color: #dc2626;
+            margin-bottom: 0.5rem;
+        }
+        .timer {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #dc2626;
+        }
+        .quiz-question {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary);
+            display: none;
+        }
+        .quiz-question.active {
+            display: block;
+        }
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+        .option {
+            padding: 0.75rem 1rem;
+            background: white;
+            border: 2px solid var(--light-gray);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        .option:hover {
+            border-color: var(--primary);
+            background: #f0f9ff;
+        }
+        .option.selected {
+            border-color: var(--primary);
+            background: #dbeafe;
+            font-weight: 600;
+        }
+        .option.correct {
+            border-color: var(--secondary);
+            background: #dcfce7;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        .option.incorrect {
+            border-color: var(--danger);
+            background: #fee2e2;
+            color: var(--danger);
+            font-weight: 600;
+        }
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            display: none;
+        }
+        .feedback.correct {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+        .feedback.incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            display: none;
+        }
+        .quiz-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .prev-btn {
+            background: var(--gray);
+            color: white;
+        }
+        .prev-btn:hover {
+            background: #475569;
+        }
+        .next-btn {
+            background: var(--primary);
+            color: white;
+        }
+        .next-btn:hover {
+            background: var(--primary-dark);
+        }
+        .submit-quiz-btn {
+            background: linear-gradient(90deg, var(--secondary), #047857);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: block;
+            margin: 2rem auto 0;
+            transition: var(--transition);
+            display: none;
+        }
+        .submit-quiz-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        .results-container {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            margin-top: 2rem;
+            display: none;
+        }
+        .failed-banner {
+            background: #fee2e2;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border: 3px solid #dc2626;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .failed-banner h1 {
+            color: #dc2626;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .failed-banner h2 {
+            color: #991b1b;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .results-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        .score {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+        .score-text {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+        .result-message {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+        .passed {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+        .failed {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+        .answers-summary {
+            margin: 2rem 0;
+            text-align: left;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: var(--shadow);
+        }
+        .answer-item {
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .answer-correct {
+            background: #dcfce7;
+            color: #166534;
+            border-left: 4px solid #16a34a;
+        }
+        .answer-incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #dc2626;
+        }
+        .answer-number {
+            font-weight: 700;
+            margin-right: 0.5rem;
+            min-width: 24px;
+            text-align: center;
+        }
+        .correct-answer {
+            background: #dcfce7;
+            color: #166534;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        .incorrect-answer {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        .restart-btn {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+        .restart-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        .study-reminder {
+            background: #f0fdf4;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 2px dashed #10b981;
+            margin: 2rem 0;
+            text-align: center;
+            display: none;
+        }
+        .study-reminder h3 {
+            color: #059669;
+            margin-bottom: 1rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 1.5rem;
+            animation: typewriter 4s steps(44) 1s 1 normal both, blinkTextCursor 500ms steps(44) infinite normal;
+        }
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blinkTextCursor {
+            from { border-right-color: rgba(5, 150, 105, 0.75); }
+            to { border-right-color: transparent; }
+        }
+        .neon-text {
+            color: #059669;
+            text-shadow: 
+                0 0 5px #059669,
+                0 0 10px #059669,
+                0 0 20px #059669,
+                0 0 40px #059669,
+                0 0 80px #059669;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin: 1rem 0;
+            animation: neonPulse 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes neonPulse {
+            from {
+                text-shadow: 
+                    0 0 5px #059669,
+                    0 0 10px #059669,
+                    0 0 20px #059669,
+                    0 0 40px #059669;
+            }
+            to {
+                text-shadow: 
+                    0 0 10px #059669,
+                    0 0 20px #059669,
+                    0 0 40px #059669,
+                    0 0 80px #059669,
+                    0 0 120px #059669;
+            }
+        }
+        .success-banner {
+            background: #dcfce7;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 2px solid #10b981;
+            margin: 1rem 0;
+            text-align: center;
+            display: none;
+        }
+        .success-banner h3 {
+            color: #059669;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        /* Footer Styles */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            border-radius: 1rem;
+            margin-top: 3rem;
+            margin-bottom: 2rem;
+        }
+        .footer-content {
+            text-align: center;
+        }
+        .footer-title {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 0.5rem;
+        }
+        .footer-info {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+        }
+        .footer-copyright {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.75rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+        .mb-8 {
+            margin-bottom: 2rem;
+        }
+        .flex {
+            display: flex;
+        }
+        .items-center {
+            align-items: center;
+        }
+        .justify-center {
+            justify-content: center;
+        }
+        .gap-4 {
+            gap: 1rem;
+        }
+        .mt-4 {
+            margin-top: 1rem;
+        }
+        .mt-8 {
+            margin-top: 2rem;
+        }
+        .text-sm {
+            font-size: 0.875rem;
+        }
+        .font-semibold {
+            font-weight: 600;
+        }
+        .font-bold {
+            font-weight: 700;
+        }
+        .loading {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 2rem;
+            }
+            .section-header {
+                height: 250px;
+                padding: 1.5rem;
+            }
+            .section-title {
+                font-size: 1.75rem;
+            }
+            .market-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+            .quiz-controls {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            .header-content {
+                padding: 0 15px;
+            }
+            .section-content {
+                padding: 1.5rem;
+            }
+            .market-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1 class="header-title">Curso UFCD 8985</h1>
+                <p class="header-subtitle">Princípios Legais, Base e Aplicáveis à Distribuição</p>
+                <div class="flex justify-center gap-4">
+                    <a href="MANUALufcd8985.pdf" id="downloadBtn" class="download-btn" download>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                            <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                        </svg>
+                        Download PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <!-- Section 1: Enquadramento -->
+        <section id="enquadramento">
+            <div class="section-card">
+                <div class="section-header" style="background-image: url('https://placehold.co/1200x400/1e40af/ffffff?text=Enquadramento+Legal');">
+                    <h2 class="section-title">1. Enquadramento</h2>
+                    <p class="section-subtitle">A importância da legislação na distribuição e direitos constitucionais do consumidor</p>
+                </div>
+                <div class="section-content">
+                    <div class="grid grid-cols-2">
+                        <div>
+                            <h3>Introdução</h3>
+                            <p>Portugal é um dos poucos países do mundo em que os direitos do consumidor estão consagrados constitucionalmente. Os consumidores dispõem de um conjunto de direitos que salvaguardam os seus interesses.</p>
+                            <p>Originalmente, o conceito de distribuição confundia-se com a distribuição física de mercadorias. Hoje, quem manda é o consumidor, que não compra aquilo que há, mas aquilo que quer! E este consumidor está protegido por princípios legais específicos.</p>
+                            <div class="highlight-box">
+                                <h4>Objetivos da UFCD</h4>
+                                <p>Explicar a importância da aplicação da legislação adequada à distribuição, enumerar os principais delitos económicos, identificar requisitos para o sucesso e as coimas e sanções aplicáveis.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <h3>Conteúdos Programáticos</h3>
+                            <div class="phase-card">
+                                <h4>Delitos Económicos</h4>
+                                <p>Noção, tipologias, crimes contra a saúde pública, crimes contra a economia e contraordenações.</p>
+                            </div>
+                            <div class="phase-card">
+                                <h4>Defesa do Consumidor</h4>
+                                <p>Direitos, garantias, reparação, venda de artigos com defeito e direito de informação.</p>
+                            </div>
+                            <div class="phase-card">
+                                <h4>Práticas Comerciais</h4>
+                                <p>Regime de preços, saldos, promoções, rotulagem, furtos, roubos, cheques e Livro de Reclamações.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Section 2: Delitos Económicos -->
+        <section id="delitos-economicos">
+            <div class="section-card">
+                <div class="section-header" style="background-image: url('https://placehold.co/1200x400/059669/ffffff?text=Delitos+Económicos');">
+                    <h2 class="section-title">2. Delitos Económicos</h2>
+                    <p class="section-subtitle">Crimes, contraordenações e sanções no âmbito da distribuição</p>
+                </div>
+                <div class="section-content">
+                    <div class="grid grid-cols-3 mb-8">
+                        <div class="timeline-item">
+                            <div class="timeline-year">Art. 22º</div>
+                            <h4>Abate Clandestino</h4>
+                            <p>Crime contra a saúde pública, previsto no Decreto-Lei n.º 28/84, visando proteger a integridade física dos consumidores.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">Art. 35º</div>
+                            <h4>Crime de Especulação</h4>
+                            <p>Venda de artigos ou prestação de serviços acima do valor legalmente estabelecido, punido como delito antieconómico.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">Art. 23º</div>
+                            <h4>Fraude sobre Mercadorias</h4>
+                            <p>Outro delito antieconómico previsto no Decreto-Lei 28/84, que visa garantir a decisão autónoma e consciente do consumidor.</p>
+                        </div>
+                    </div>
+                    <div class="highlight-box">
+                        <h3>Contraordenações e Sanções</h3>
+                        <div class="grid grid-cols-2">
+                            <div>
+                                <h4>Coimas</h4>
+                                <p>Aplicáveis a pessoas singulares e coletivas. A medida da coima depende da gravidade da infração, da culpa, da situação económica do agente e do benefício económico obtido.</p>
+                            </div>
+                            <div>
+                                <h4>Sanções Acessórias</h4>
+                                <p>Podem incluir a apreensão de objetos, interdição de exercer uma profissão, privação de subsídios públicos ou direito de participar em feiras. Duração máxima de 2 anos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Section 3: Defesa do Consumidor -->
+        <section id="defesa-consumidor">
+            <div class="section-card">
+                <div class="section-header" style="background-image: url('https://placehold.co/1200x400/7c3aed/ffffff?text=Defesa+do+Consumidor');">
+                    <h2 class="section-title">3. Defesa do Consumidor</h2>
+                    <p class="section-subtitle">Direitos, garantias e procedimentos em caso de bens não conformes</p>
+                </div>
+                <div class="section-content">
+                    <div class="grid grid-cols-2 mb-8">
+                        <div>
+                            <h3>Direitos Fundamentais</h3>
+                            <ul style="padding-left: 1.5rem; margin: 1rem 0;">
+                                <li style="margin-bottom: 0.5rem;">À qualidade dos bens e serviços</li>
+                                <li style="margin-bottom: 0.5rem;">À proteção da saúde e da segurança física</li>
+                                <li style="margin-bottom: 0.5rem;">À informação para o consumo</li>
+                                <li>À proteção dos interesses económicos</li>
+                            </ul>
+                            <h3 class="mt-4">Bem Não Conforme</h3>
+                            <p>Um bem não é conforme com o contrato quando não possui as qualidades apresentadas pelo vendedor. O consumidor deve denunciar a falta de conformidade num prazo de 2 meses (bem móvel) ou 1 ano (bem imóvel).</p>
+                        </div>
+                        <div>
+                            <h3>Reparação e Garantia</h3>
+                            <div class="stat-grid">
+                                <div class="stat-item">
+                                    <div class="stat-label">Fora da Garantia</div>
+                                    <div class="stat-value">Orçamento Obrigatório</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">Prazo de Garantia</div>
+                                    <div class="stat-value">2 Anos (Peças)</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">Venda com Defeito</div>
+                                    <div class="stat-value">Anulação ou Indemnização</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">Direito de Informação</div>
+                                    <div class="stat-value">Claro e Objetivo</div>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <h4>Direito de Regresso</h4>
+                                <p>Se um profissional satisfizer um direito do consumidor, tem o direito de ser ressarcido pelas despesas suportadas perante o verdadeiro responsável pela desconformidade do bem.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <h3>Regime de Preços e Promoções</h3>
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="trend-card">
+                                <h4>Fixação de Preços</h4>
+                                <p>Regulado pelo Decreto-Lei n.º 138/90, que obriga à indicação clara e inequívoca de preços em letreiros, etiquetas ou listas.</p>
+                            </div>
+                            <div class="trend-card">
+                                <h4>Saldos e Promoções</h4>
+                                <p>Podem ser realizados em qualquer altura do ano, desde que não ultrapassem 4 meses de duração global. Devem indicar o preço anterior e o novo preço com desconto.</p>
+                            </div>
+                            <div class="trend-card">
+                                <h4>Produtos com Defeito</h4>
+                                <p>A venda é permitida, mas deve ser anunciada de forma clara, com produtos expostos em local próprio e etiqueta que identifique precisamente o defeito.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Section 4: Rotulagem -->
+        <section id="rotulagem">
+            <div class="section-card">
+                <div class="section-header" style="background-image: url('https://placehold.co/1200x400/dc2626/ffffff?text=Rotulagem+e+Informação');">
+                    <h2 class="section-title">4. Rotulagem</h2>
+                    <p class="section-subtitle">Requisitos legais, menções obrigatórias e sanções por incumprimento</p>
+                </div>
+                <div class="section-content">
+                    <div class="grid grid-cols-2 mb-8">
+                        <div>
+                            <h3>Rotulagem em Português</h3>
+                            <p>O rótulo é o "bilhete de identidade" do produto e um fundamental meio de informação ao consumidor. Deve ser de fácil consulta e compreensão.</p>
+                            <div class="highlight-box" style="margin: 1rem 0;">
+                                <h4>Menções Obrigatórias (Alimentícios)</h4>
+                                <ul style="padding-left: 1.5rem; margin: 0.5rem 0;">
+                                    <li>Denominação do género alimentício</li>
+                                    <li>Indicação de substâncias alergénicas</li>
+                                    <li>Quantidade líquida</li>
+                                    <li>Data de embalamento</li>
+                                    <li>Nome e endereço do responsável</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <h3>Coimas e Sanções</h3>
+                            <ul style="padding-left: 1.5rem; margin: 1rem 0;">
+                                <li style="margin-bottom: 0.5rem; display: flex; align-items: flex-start;">
+                                    <span style="width: 12px; height: 12px; background: #ef4444; border-radius: 50%; margin-right: 0.75rem; margin-top: 0.3rem; flex-shrink: 0;"></span>
+                                    <div>
+                                        <h4 class="font-semibold">Pessoa Singular</h4>
+                                        <p class="text-sm">Coima mínima de €100 e máxima de €3.740.</p>
+                                    </div>
+                                </li>
+                                <li style="margin-bottom: 0.5rem; display: flex; align-items: flex-start;">
+                                    <span style="width: 12px; height: 12px; background: #ef4444; border-radius: 50%; margin-right: 0.75rem; margin-top: 0.3rem; flex-shrink: 0;"></span>
+                                    <div>
+                                        <h4 class="font-semibold">Pessoa Coletiva</h4>
+                                        <p class="text-sm">Coima mínima de €250 e máxima de €44.890.</p>
+                                    </div>
+                                </li>
+                                <li style="display: flex; align-items: flex-start;">
+                                    <span style="width: 12px; height: 12px; background: #ef4444; border-radius: 50%; margin-right: 0.75rem; margin-top: 0.3rem; flex-shrink: 0;"></span>
+                                    <div>
+                                        <h4 class="font-semibold">Sanção Acessória</h4>
+                                        <p class="text-sm">Pode ser determinada a perda de objetos pertencentes ao agente da infração.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <h3>Fiscalização e Competências</h3>
+                        <div class="market-grid">
+                            <div class="market-item">
+                                <div class="market-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/>
+                                    </svg>
+                                </div>
+                                <h4 class="market-title">ASAE</h4>
+                                <p class="text-sm">Compete à ASAE a fiscalização do cumprimento da legislação e a instrução dos processos de contraordenação.</p>
+                            </div>
+                            <div class="market-item">
+                                <div class="market-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                                    </svg>
+                                </div>
+                                <h4 class="market-title">Inspetor-Geral</h4>
+                                <p class="text-sm">A aplicação das coimas e sanções acessórias compete ao Inspetor-Geral da ASAE.</p>
+                            </div>
+                            <div class="market-item">
+                                <div class="market-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                                    </svg>
+                                </div>
+                                <h4 class="market-title">Reversão de Coimas</h4>
+                                <p class="text-sm">60% para o Estado, 30% para a ASAE e 10% para a DGAV.</p>
+                            </div>
+                            <div class="market-item">
+                                <div class="market-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                    </svg>
+                                </div>
+                                <h4 class="market-title">Livro de Reclamações</h4>
+                                <p class="text-sm">Instrumento obrigatório para resolução de conflitos e identificação de condutas ilegais.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Section 5: Furtos e Roubos -->
+        <section id="furtos-roubos">
+            <div class="section-card">
+                <div class="section-header" style="background-image: url('https://placehold.co/1200x400/f59e0b/ffffff?text=Furtos+e+Roubos');">
+                    <h2 class="section-title">5. Furtos e Roubos</h2>
+                    <p class="section-subtitle">Diferenças legais, procedimentos e consequências penais</p>
+                </div>
+                <div class="section-content">
+                    <div class="grid grid-cols-2 mb-8">
+                        <div>
+                            <h3>Definição Legal</h3>
+                            <p>No Código Penal, o <strong>furto</strong> (Art. 203.º) é a subtração de coisa móvel alheia sem violência, punido com pena de prisão até 3 anos ou multa. O procedimento depende de queixa.</p>
+                            <p>O <strong>roubo</strong> (Art. 210.º) é a subtração com violência, ameaça ou constrangimento, punido com pena de prisão de 1 a 8 anos. Se resultar em perigo de vida ou ofensa grave, a pena sobe para 3 a 15 anos.</p>
+                            <div class="highlight-box">
+                                <h4>Procedimento Criminal</h4>
+                                <p>A queixa pode ser apresentada presencialmente em qualquer departamento policial ou do Ministério Público, ou eletronicamente no site "queixaselectronicas.mai.gov.pt".</p>
+                            </div>
+                        </div>
+                        <div>
+                            <h3>Cheques sem Provisão</h3>
+                            <p>Constitui crime (Art. 11.º do DL 454/1991) emitir e entregar cheque sem provisão para pagamento de quantia superior a €150, causando prejuízo patrimonial.</p>
+                            <ul style="padding-left: 1.5rem; margin: 1rem 0;">
+                                <li style="margin-bottom: 0.5rem;">Impedir o pagamento do cheque</li>
+                                <li style="margin-bottom: 0.5rem;">Endossar cheque conhecendo a falta de provisão</li>
+                                <li>Permite recurso à via criminal, podendo levar a pena de prisão</li>
+                            </ul>
+                            <div class="mt-4">
+                                <h4>Livro de Reclamações</h4>
+                                <p>É obrigatório em todos os estabelecimentos com atendimento ao público. É um instrumento de prevenção de conflitos e de identificação de condutas ilegais, contribuindo para a melhoria da qualidade do serviço.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <h3>Procedimentos com Autoridades</h3>
+                        <div class="trend-card">
+                            <h4>Balcão do Empreendedor</h4>
+                            <p>Para simplificar procedimentos, todas as comunicações entre prestadores de serviços e autoridades devem ser realizadas de forma centralizada e desmaterializada através do "Balcão do Empreendedor".</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- NEW SECTION: Compra e Venda -->
+        <section id="compra-venda">
+            <div class="section-card">
+                <div class="section-header" style="background-image: url('https://placehold.co/1200x400/8b5cf6/ffffff?text=Compra+e+Venda');">
+                    <h2 class="section-title">6. Compra e Venda: Contratos Bilaterais e Pagamentos</h2>
+                    <p class="section-subtitle">Elementos essenciais, validade e instrumentos de pagamento</p>
+                </div>
+                <div class="section-content">
+                    <div class="grid grid-cols-2 mb-8">
+                        <div>
+                            <h3>Noção de Compra e Venda</h3>
+                            <p>O contrato de compra e venda é um negócio jurídico bilateral, consensual e oneroso, onde o vendedor se obriga a transferir a propriedade de uma coisa ao comprador, que por sua vez se obriga a pagar um preço.</p>
+                            <p>É um contrato consensual, ou seja, aperfeiçoa-se com o simples acordo de vontades entre as partes, não sendo necessário o cumprimento de formalidades especiais, exceto em casos específicos previstos na lei (como a venda de bens imóveis, que exige escritura pública).</p>
+                            <div class="highlight-box">
+                                <h4>Elementos Essenciais</h4>
+                                <ul style="padding-left: 1.5rem; margin: 0.5rem 0;">
+                                    <li><strong>Coisa:</strong> O objeto da venda, que pode ser um bem móvel, imóvel ou direito.</li>
+                                    <li><strong>Preço:</strong> A quantia em dinheiro que o comprador se obriga a pagar.</li>
+                                    <li><strong>Consentimento:</strong> O acordo de vontades entre vendedor e comprador.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <h3>Validade e Formalidades</h3>
+                            <p>Para ser válido, o contrato de compra e venda deve ser celebrado por partes capazes e com objeto lícito. A lei exige formalidades específicas apenas em determinados casos:</p>
+                            <ul style="padding-left: 1.5rem; margin: 1rem 0;">
+                                <li style="margin-bottom: 0.5rem; display: flex; align-items: flex-start;">
+                                    <span style="width: 12px; height: 12px; background: #8b5cf6; border-radius: 50%; margin-right: 0.75rem; margin-top: 0.3rem; flex-shrink: 0;"></span>
+                                    <div>
+                                        <h4 class="font-semibold">Bens Imóveis</h4>
+                                        <p class="text-sm">Exige escritura pública para transferência de propriedade.</p>
+                                    </div>
+                                </li>
+                                <li style="margin-bottom: 0.5rem; display: flex; align-items: flex-start;">
+                                    <span style="width: 12px; height: 12px; background: #8b5cf6; border-radius: 50%; margin-right: 0.75rem; margin-top: 0.3rem; flex-shrink: 0;"></span>
+                                    <div>
+                                        <h4 class="font-semibold">Documentos Escritos</h4>
+                                        <p class="text-sm">Devem ser autenticados ou reconhecidos como autênticos para fazer prova em tribunal.</p>
+                                    </div>
+                                </li>
+                                <li style="display: flex; align-items: flex-start;">
+                                    <span style="width: 12px; height: 12px; background: #8b5cf6; border-radius: 50%; margin-right: 0.75rem; margin-top: 0.3rem; flex-shrink: 0;"></span>
+                                    <div>
+                                        <h4 class="font-semibold">Venda de Bens com Defeito</h4>
+                                        <p class="text-sm">Se o vendedor conhece o defeito e o oculta, o comprador pode pedir a anulação do contrato ou redução do preço.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <h3>Instrumentos de Pagamento</h3>
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="trend-card">
+                                <h4>Cheques</h4>
+                                <p>Documento que contém um mandato puro e simples de pagar uma quantia determinada. Emitir cheque sem provisão é crime se causar prejuízo patrimonial.</p>
+                            </div>
+                            <div class="trend-card">
+                                <h4>Livranças</h4>
+                                <p>Título de crédito que representa uma promessa de pagamento. É uma obrigação cambial emitida pelo devedor (sacado) em favor do credor (tomador).</p>
+                            </div>
+                            <div class="trend-card">
+                                <h4>Validade dos Documentos</h4>
+                                <p>Documentos escritos sem autenticação podem ser usados como prova, mas sua validade pode ser contestada. A autenticação reforça sua força probatória.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Quiz Section -->
+        <section id="quiz">
+            <div class="quiz-section">
+                <h2 class="quiz-title">Quiz: Teste seus Conhecimentos</h2>
+                <p class="text-center mb-4">Você precisa acertar pelo menos 7 de 10 perguntas para ser aprovado. Tempo limite: 3 minutos!</p>
+                <div id="startQuizContainer" class="start-quiz-container">
+                    <h3>Prepare-se para o Quiz!</h3>
+                    <p>Clique no botão abaixo para começar. O cronômetro de 3 minutos começará a contar assim que você iniciar.</p>
+                    <button id="startQuizBtn" class="start-quiz-btn">Começar Quiz</button>
+                </div>
+                <div id="quizTimerContainer" class="timer-container">
+                    <div class="timer-label">Tempo Restante:</div>
+                    <div class="timer" id="quizTimer">03:00</div>
+                </div>
+                <div id="quizContainer" style="display: none;">
+                    <!-- Question 1 -->
+                    <div class="quiz-question" id="question1">
+                        <div class="question-text">1. Qual é o objetivo principal da UFCD 8985 "Princípios Legais, Base e Aplicáveis à Distribuição"?</div>
+                        <div class="options-container">
+                            <div class="option" data-correct="false">A) Ensinar técnicas avançadas de logística e transporte de mercadorias.</div>
+                            <div class="option" data-correct="true">B) Explicar a importância da aplicação da legislação adequada à distribuição e identificar delitos económicos.</div>
+                            <div class="option" data-correct="false">C) Focar exclusivamente na história da distribuição em Portugal.</div>
+                            <div class="option" data-correct="false">D) Treinar profissionais para trabalhar em centros de distribuição de grandes superfícies.</div>
+                        </div>
+                        <div class="feedback correct">Correto! Os objetivos incluem explicar a importância da legislação, enumerar delitos económicos e identificar coimas e sanções.</div>
+                        <div class="feedback incorrect">Incorreto. A resposta correta é: B) Explicar a importância da aplicação da legislação adequada à distribuição e identificar delitos económicos.</div>
+                    </div>
+                    <!-- Question 2 -->
+                    <div class="quiz-question" id="question2">
+                        <div class="question-text">2. Segundo o material, qual das seguintes NÃO é uma sanção acessória que pode ser aplicada por contraordenações?</div>
+                        <div class="options-container">
+                            <div class="option" data-correct="false">A) Interdição de exercer uma profissão</div>
+                            <div class="option" data-correct="false">B) Privação do direito a subsídio público</div>
+                            <div class="option" data-correct="true">C) Prisão domiciliária por 6 meses</div>
+                            <div class="option" data-correct="false">D) Privação do direito de participar em feiras ou mercados</div>
+                        </div>
+                        <div class="feedback correct">Correto! As sanções acessórias incluem interdição profissional, privação de subsídios e de participação em feiras, mas não prisão domiciliária, que é uma pena criminal.</div>
+                        <div class="feedback incorrect">Incorreto. A resposta correta é: C) Prisão domiciliária por 6 meses.</div>
+                    </div>
+                    <!-- Question 3 -->
+                    <div class="quiz-question" id="question3">
+                        <div class="question-text">3. Um consumidor compra um bem móvel que apresenta um defeito. Em quanto tempo ele deve denunciar a falta de conformidade ao vendedor?</div>
+                        <div class="options-container">
+                            <div class="option" data-correct="true">A) Num prazo de dois meses a contar da data em que detetou o defeito.</div>
+                            <div class="option" data-correct="false">B) Num prazo de um ano a contar da data da compra.</div>
+                            <div class="option" data-correct="false">C) Num prazo de 15 dias úteis após a compra.</div>
+                            <div class="option" data-correct="false">D) Não há prazo, desde que o bem ainda esteja na garantia de fábrica.</div>
+                        </div>
+                        <div class="feedback correct">Correto! O consumidor deve denunciar a falta de conformidade num prazo de dois meses (para bens móveis) a contar da data em que a detetou.</div>
+                        <div class="feedback incorrect">Incorreto. A resposta correta é: A) Num prazo de dois meses a contar da data em que detetou o defeito.</div>
+                    </div>
+                    <!-- Question 4 -->
+                    <div class="quiz-question" id="question4">
+                        <div class="question-text">4. De acordo com a legislação sobre saldos e promoções, qual das seguintes afirmações é VERDADEIRA?</div>
+                        <div class="options-container">
+                            <div class="option" data-correct="false">A) As vendas em saldo só podem ocorrer em janeiro e julho.</div>
+                            <div class="option" data-correct="true">B) As reduções de preço devem ter em conta o preço mais baixo praticado nos 30 dias anteriores ao início dos saldos.</div>
+                            <div class="option" data-correct="false">C) É proibido indicar o preço anterior do produto durante uma promoção.</div>
+                            <div class="option" data-correct="false">D) As promoções podem durar até 6 meses por ano.</div>
+                        </div>
+                        <div class="feedback correct">Correto! A venda por preço inferior pode ocorrer em qualquer altura, desde que não ultrapasse 4 meses por ano, e deve considerar o preço mais baixo dos 30 dias anteriores.</div>
+                        <div class="feedback incorrect">Incorreto. A resposta correta é: B) As reduções de preço devem ter em conta o preço mais baixo praticado nos 30 dias anteriores ao início dos saldos.</div>
+                    </div>
+                    <!-- Question 5 -->
+                    <div class="quiz-question" id="question5">
+                        <div class="question-text">5. Qual é a coima máxima aplicável a uma pessoa coletiva por incumprimento das regras de rotulagem alimentar?</div>
+                        <div class="options-container">
+                            <div class="option" data-correct="false">A) €3.740</div>
+                            <div class="option" data-correct="true">B) €44.890</div>
+                            <div class="option" data-correct="false">C) €15.000</div>
+                            <div class="option" data-correct="false">D) €6.000.000</div>
+                        </div>
+                        <div class="feedback correct">Correto! Para pessoa coletiva, a coima por incumprimento da rotulagem pode chegar a €44.890.</div>
+                        <div class="feedback incorrect">Incorreto. A resposta correta é: B) €44.890.</div>
+                    </div>
+                    <!-- Question 6 -->
+                    <div class="quiz-question" id="question6">
+                        <div class="question-text">6. Qual é a principal diferença entre furto e roubo, segundo o Código Penal português?</div>
+                        <div class="options-container">
+                            <div class="option" data-correct="false">A) O furto é sempre cometido à noite, enquanto o roubo pode ocorrer a qualquer hora.</div>
+                            <div class="option" data-correct="false">B) O furto envolve bens de valor superior a €500, enquanto o roubo envolve bens de menor valor.</div>
+                            <div class="option" data-correct="true">C) O furto pressupõe a subtração sem violência, enquanto o roubo envolve violência ou constrangimento.</div>
+                            <div class="option" data-correct="false">D) O furto é um crime público, enquanto o roubo depende de queixa da vítima.</div>
+                        </div>
+                        <div class="feedback correct">Correto! O furto (Art. 203.º) é a subtração sem violência, enquanto o roubo (Art. 210.º) envolve violência, ameaça ou constrangimento.</div>
+                        <div class="feedback incorrect">Incorreto. A resposta correta é: C) O furto pressupõe a subtração sem violência, enquanto o roubo envolve violência ou constrangimento.</div>
+                    </div>
+                    <!-- Question 7 -->
+                    <div class="quiz-question" id="question7">
+                        <div class="question-text">7. Em relação ao contrato de compra e venda, qual das seguintes afirmações é VERDADEIRA?</div>
+                        <div class="options-container">
+                            <div class="option" data-correct="false">A) É um contrato unilateral e gratuito.</div>
+                            <div class="option" data-correct="true">B) É um contrato bilateral, consensual e oneroso.</div>
+                            <div class="option" data-correct="false">C) Exige sempre escritura pública para ser válido.</div>
+                            <div class="option" data-correct="false">D) Só pode ser celebrado entre pessoas singulares.</div>
+                        </div>
+                        <div class="feedback correct">Correto! O contrato de compra e venda é bilateral (cria obrigações para ambas as partes), consensual (aperfeiçoa-se com o acordo de vontades) e oneroso (envolve um preço).</div>
+                        <div class="feedback incorrect">Incorreto. A resposta correta é: B) É um contrato bilateral, consensual e oneroso.</div>
+                    </div>
+                    <!-- Question 8 -->
+                    <div class="quiz-question" id="question8">
+                        <div class="question-text">8. Qual é o elemento essencial do contrato de compra e venda que representa a quantia em dinheiro a ser paga pelo comprador?</div>
+                        <div class="options-container">
+                            <div class="option" data-correct="false">A) Coisa</div>
+                            <div class="option" data-correct="true">B) Preço</div>
+                            <div class="option" data-correct="false">C) Consentimento</div>
+                            <div class="option" data-correct="false">D) Escritura Pública</div>
+                        </div>
+                        <div class="feedback correct">Correto! O preço é o elemento essencial que representa a contrapartida pecuniária que o comprador se obriga a pagar ao vendedor.</div>
+                        <div class="feedback incorrect">Incorreto. A resposta correta é: B) Preço.</div>
+                    </div>
+                    <!-- Question 9 -->
+                    <div class="quiz-question" id="question9">
+                        <div class="question-text">9. Em relação aos cheques, qual das seguintes afirmações é FALSA?</div>
+                        <div class="options-container">
+                            <div class="option" data-correct="false">A) Emitir um cheque sem provisão para pagamento de quantia superior a €150, causando prejuízo, é crime.</div>
+                            <div class="option" data-correct="false">B) Um cheque é um documento que contém um mandato puro e simples de pagar uma quantia determinada.</div>
+                            <div class="option" data-correct="true">C) A emissão de um cheque sem provisão é considerada uma mera contraordenação, sem qualquer consequência penal.</div>
+                            <div class="option" data-correct="false">D) Impedir o pagamento de um cheque após a sua emissão pode configurar crime.</div>
+                        </div>
+                        <div class="feedback correct">Correto! A afirmação falsa é que é uma mera contraordenação. A emissão de cheque sem provisão, causando prejuízo, é um crime previsto no Decreto-Lei n.º 454/1991.</div>
+                        <div class="feedback incorrect">Incorreto. A resposta correta é: C) A emissão de um cheque sem provisão é considerada uma mera contraordenação, sem qualquer consequência penal.</div>
+                    </div>
+                    <!-- Question 10 -->
+                    <div class="quiz-question" id="question10">
+                        <div class="question-text">10. Qual é a formalidade exigida por lei para a validade da transferência de propriedade de um bem imóvel?</div>
+                        <div class="options-container">
+                            <div class="option" data-correct="false">A) Assinatura de um recibo simples.</div>
+                            <div class="option" data-correct="false">B) Registro em cartório de títulos e documentos.</div>
+                            <div class="option" data-correct="true">C) Escritura pública.</div>
+                            <div class="option" data-correct="false">D) Contrato particular assinado por duas testemunhas.</div>
+                        </div>
+                        <div class="feedback correct">Correto! A lei exige escritura pública para a transferência de propriedade de bens imóveis.</div>
+                        <div class="feedback incorrect">Incorreto. A resposta correta é: C) Escritura pública.</div>
+                    </div>
+                </div>
+                <div class="quiz-controls" id="quizControls">
+                    <button class="quiz-btn prev-btn" id="prevBtn" disabled>Anterior</button>
+                    <button class="quiz-btn next-btn" id="nextBtn">Próxima</button>
+                </div>
+                <button class="submit-quiz-btn" id="submitQuizBtn" style="display: none;">Finalizar Quiz e Ver Resultados</button>
+                <div class="results-container" id="resultsContainer">
+                    <div class="failed-banner" id="failedBanner" style="display: none;">
+                        <h1>VOCÊ ESTÁ REPROVADO!</h1>
+                        <h2>Consulte o seu Formador</h2>
+                    </div>
+                    <h3 class="results-title">Seu Resultado</h3>
+                    <div class="score" id="score">0/10</div>
+                    <p class="score-text" id="scoreText">Você acertou 0 de 10 perguntas.</p>
+                    <div class="result-message" id="resultMessage"></div>
+                    <div class="answers-summary" id="answersSummary">
+                        <h4 class="font-bold mb-4">Detalhes das Respostas:</h4>
+                        <!-- Answers will be dynamically inserted here -->
+                    </div>
+                    <div class="study-reminder" id="studyReminder">
+                        <h3>Baixe o PDF com o UFCD 8985 para poder responder corretamente e aprender!</h3>
+                        <a href="MANUALufcd8985.pdf" class="download-btn" download>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                                <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                            </svg>
+                            Download PDF UFCD 8985
+                        </a>
+                    </div>
+                    <button class="restart-btn" id="restartBtn">Refazer Quiz</button>
+                </div>
+            </div>
+        </section>
+       <!-- Email Form Section -->
+<section id="contacto">
+  <div class="form-section">
+    <h2 class="form-title">Envie este Material por Email</h2>
+    <p class="form-subtitle">Preencha o formulário abaixo para receber este conteúdo no seu email.</p>
+    <!-- Ligação ao Formspree -->
+    <form id="emailForm" action="https://formspree.io/f/movnrrzj" method="POST">
+      <div class="form-group">
+        <label for="email" class="form-label">Seu Email *</label>
+        <input type="email" id="email" name="email" class="form-control" required placeholder="seuemail@exemplo.com">
+      </div>
+      <div class="form-group">
+        <label for="subject" class="form-label">Assunto *</label>
+        <input type="text" id="subject" name="subject" class="form-control" required placeholder="Material do Curso UFCD 8985">
+      </div>
+      <div class="form-group">
+        <label for="message" class="form-label">Mensagem *</label>
+        <textarea id="message" name="message" class="form-control" required placeholder="Adicione uma mensagem personalizada..."></textarea>
+      </div>
+      <!-- Banners de feedback -->
+      <div id="formStatus"></div>
+      <div id="successBanner" class="alert alert-success" style="display:none;">
+        <h3>Mensagem enviada com sucesso!</h3>
+        <p>Verifique sua caixa de entrada, responderemos em breve.</p>
+      </div>
+      <div id="errorBanner" class="alert alert-error" style="display:none;">
+        <h3>Erro ao enviar mensagem.</h3>
+        <p>Tente novamente mais tarde.</p>
+      </div>
+      <button type="submit" id="submitBtn" class="submit-btn">Enviar Material por Email</button>
+    </form>
+  </div>
+</section>
+<script>
+  document.getElementById("emailForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const submitBtn = document.getElementById("submitBtn");
+    const successBanner = document.getElementById("successBanner");
+    const errorBanner = document.getElementById("errorBanner");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Enviando...";
+    successBanner.style.display = "none";
+    errorBanner.style.display = "none";
+    try {
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (response.ok) {
+        successBanner.style.display = "block";
+        form.reset();
+        setTimeout(() => {
+          successBanner.style.display = "none";
+        }, 5000);
+      } else {
+        errorBanner.style.display = "block";
+      }
+    } catch (err) {
+      errorBanner.style.display = "block";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Enviar Material por Email";
+    }
+  });
+</script>
+    </main>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-title">Curso UFCD 8985 - Princípios Legais, Base e Aplicáveis à Distribuição</p>
+                <div>
+                    <p class="footer-copyright">© 2025 Todos os direitos reservados. Este material é para fins educacionais.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Download PDF functionality
+            document.getElementById('downloadBtn').addEventListener('click', function(e) {
+                alert('Iniciando download do material em PDF...');
+            });
+            // Email form submission
+            const form = document.getElementById('emailForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const formStatus = document.getElementById('formStatus');
+            const successBanner = document.getElementById('successBanner');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Validate required fields
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                if (!email || !subject || !message) {
+                    formStatus.innerHTML = '<div class="alert alert-error">Por favor, preencha todos os campos obrigatórios.</div>';
+                    return;
+                }
+                // Disable button and show loading state
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="loading"><span class="spinner"></span> Enviando...</span>';
+                // Create form data
+                const formData = new FormData();
+                formData.append('_to', 'aprendizagem.pt@gmail.com');
+                formData.append('_subject', subject);
+                formData.append('email', email);
+                formData.append('message', message);
+                // Send email using FormSubmit
+                fetch('https://formsubmit.co/ajax/aprendizagem.pt@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json'
+                    },
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    // Reset button
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Enviar Material por Email';
+                    if (data.success) {
+                        // Show success message
+                        successBanner.style.display = 'block';
+                        formStatus.innerHTML = '';
+                        // Clear form
+                        form.reset();
+                        // Hide success message after 5 seconds
+                        setTimeout(function() {
+                            successBanner.style.display = 'none';
+                        }, 5000);
+                    } else {
+                        formStatus.innerHTML = '<div class="alert alert-error">Ocorreu um erro ao enviar sua mensagem. Por favor, tente novamente.</div>';
+                    }
+                })
+                .catch(error => {
+                    // Reset button
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Enviar Material por Email';
+                    formStatus.innerHTML = '<div class="alert alert-error">Ocorreu um erro ao enviar sua mensagem. Por favor, tente novamente.</div>';
+                    console.error('Error:', error);
+                });
+            });
+            // Quiz functionality
+            const startQuizContainer = document.getElementById('startQuizContainer');
+            const startQuizBtn = document.getElementById('startQuizBtn');
+            const quizTimerContainer = document.getElementById('quizTimerContainer');
+            const quizContainer = document.getElementById('quizContainer');
+            const quizControls = document.getElementById('quizControls');
+            const questions = document.querySelectorAll('.quiz-question');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitQuizBtn = document.getElementById('submitQuizBtn');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const failedBanner = document.getElementById('failedBanner');
+            const scoreElement = document.getElementById('score');
+            const scoreText = document.getElementById('scoreText');
+            const resultMessage = document.getElementById('resultMessage');
+            const answersSummary = document.getElementById('answersSummary');
+            const studyReminder = document.getElementById('studyReminder');
+            const restartBtn = document.getElementById('restartBtn');
+            const quizTimer = document.getElementById('quizTimer');
+            let currentQuestion = 0;
+            let userAnswers = {};
+            let correctAnswers = 0;
+            let timeLeft = 180; // 3 minutes in seconds
+            let timerInterval;
+            let quizExpired = false;
+            let quizStarted = false;
+            // Initialize quiz - hide all questions initially
+            questions.forEach(question => {
+                question.classList.remove('active');
+            });
+            // Start quiz button event
+            startQuizBtn.addEventListener('click', function() {
+                startQuizContainer.style.display = 'none';
+                quizTimerContainer.style.display = 'block';
+                quizContainer.style.display = 'block';
+                quizControls.style.display = 'flex';
+                startTimer();
+                showQuestion(0);
+                quizStarted = true;
+            });
+            // Start timer function
+            function startTimer() {
+                timerInterval = setInterval(function() {
+                    timeLeft--;
+                    // Format time as MM:SS
+                    const minutes = Math.floor(timeLeft / 60);
+                    const seconds = timeLeft % 60;
+                    quizTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                    // Check if time is up
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        quizExpired = true;
+                        endQuiz();
+                    }
+                }, 1000);
+            }
+            // Update navigation buttons based on current question
+            function updateNavButtons() {
+                if (currentQuestion === 0) {
+                    prevBtn.disabled = true;
+                } else {
+                    prevBtn.disabled = false;
+                }
+                if (currentQuestion === questions.length - 1) {
+                    nextBtn.style.display = 'none';
+                    submitQuizBtn.style.display = 'block';
+                } else {
+                    nextBtn.style.display = 'block';
+                    submitQuizBtn.style.display = 'none';
+                }
+            }
+            // Show specific question
+            function showQuestion(index) {
+                questions.forEach((question, i) => {
+                    if (i === index) {
+                        question.classList.add('active');
+                    } else {
+                        question.classList.remove('active');
+                    }
+                });
+                currentQuestion = index;
+                updateNavButtons();
+            }
+            // Add event listeners to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options in this question
+                    const options = this.parentElement.querySelectorAll('.option');
+                    options.forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    // Store user answer
+                    const questionId = this.closest('.quiz-question').id;
+                    userAnswers[questionId] = {
+                        selected: this.textContent,
+                        isCorrect: this.getAttribute('data-correct') === 'true'
+                    };
+                });
+            });
+            // End quiz function
+            function endQuiz() {
+                clearInterval(timerInterval);
+                // Calculate score
+                correctAnswers = 0;
+                const answersHTML = [];
+                questions.forEach((question, index) => {
+                    const questionId = question.id;
+                    const questionNumber = index + 1;
+                    const questionText = question.querySelector('.question-text').textContent;
+                    if (userAnswers[questionId] && userAnswers[questionId].isCorrect) {
+                        correctAnswers++;
+                        // Show correct answer feedback
+                        const options = question.querySelectorAll('.option');
+                        options.forEach(option => {
+                            if (option.getAttribute('data-correct') === 'true') {
+                                option.classList.add('correct');
+                            } else if (option.classList.contains('selected')) {
+                                option.classList.add('incorrect');
+                            }
+                        });
+                        question.querySelector('.feedback.correct').style.display = 'block';
+                        // Add to answers summary
+                        answersHTML.push(`
+                            <div class="answer-item answer-correct">
+                                <div class="answer-number">${questionNumber}</div>
+                                <div><strong>Pergunta:</strong> ${questionText}</div>
+                                <div class="correct-answer">✓ Resposta correta: ${getCorrectAnswer(question)}</div>
+                            </div>
+                        `);
+                    } else if (userAnswers[questionId]) {
+                        // Show incorrect answer feedback
+                        const options = question.querySelectorAll('.option');
+                        options.forEach(option => {
+                            if (option.getAttribute('data-correct') === 'true') {
+                                option.classList.add('correct');
+                            } else if (option.classList.contains('selected')) {
+                                option.classList.add('incorrect');
+                            }
+                        });
+                        question.querySelector('.feedback.incorrect').style.display = 'block';
+                        // Add to answers summary
+                        answersHTML.push(`
+                            <div class="answer-item answer-incorrect">
+                                <div class="answer-number">${questionNumber}</div>
+                                <div><strong>Pergunta:</strong> ${questionText}</div>
+                                <div class="correct-answer">✓ Resposta correta: ${getCorrectAnswer(question)}</div>
+                                <div class="incorrect-answer">✗ Sua resposta: ${userAnswers[questionId].selected}</div>
+                            </div>
+                        `);
+                    } else {
+                        // If no answer was selected, show correct answer
+                        const options = question.querySelectorAll('.option');
+                        options.forEach(option => {
+                            if (option.getAttribute('data-correct') === 'true') {
+                                option.classList.add('correct');
+                            }
+                        });
+                        question.querySelector('.feedback.incorrect').style.display = 'block';
+                        // Add to answers summary
+                        answersHTML.push(`
+                            <div class="answer-item answer-incorrect">
+                                <div class="answer-number">${questionNumber}</div>
+                                <div><strong>Pergunta:</strong> ${questionText}</div>
+                                <div class="correct-answer">✓ Resposta correta: ${getCorrectAnswer(question)}</div>
+                                <div class="incorrect-answer">✗ Não respondida</div>
+                            </div>
+                        `);
+                    }
+                });
+                // Display results
+                scoreElement.textContent = `${correctAnswers}/10`;
+                scoreText.textContent = `Você acertou ${correctAnswers} de 10 perguntas.`;
+                // Show or hide failed banner
+                if (correctAnswers < 7 || quizExpired) {
+                    failedBanner.style.display = 'block';
+                    resultMessage.textContent = quizExpired ? "TEMPO ESGOTADO! Você foi REPROVADO no quiz!" : "REPROVADO! Você precisa acertar pelo menos 7 questões para ser aprovado.";
+                    resultMessage.className = "result-message failed";
+                } else {
+                    failedBanner.style.display = 'none';
+                    resultMessage.textContent = "PARABÉNS! Você foi APROVADO no quiz!";
+                    resultMessage.className = "result-message passed";
+                }
+                // Always show the study reminder
+                studyReminder.style.display = 'block';
+                // Display answers summary
+                answersSummary.innerHTML = `
+                    <h4 class="font-bold mb-4">Detalhes das Respostas:</h4>
+                    ${answersHTML.join('')}
+                `;
+                // Show results container
+                resultsContainer.style.display = 'block';
+                // Hide quiz container
+                quizContainer.style.display = 'none';
+                quizControls.style.display = 'none';
+                quizTimerContainer.style.display = 'none';
+            }
+            // Get correct answer for a question
+            function getCorrectAnswer(question) {
+                const correctOption = question.querySelector('.option[data-correct="true"]');
+                return correctOption ? correctOption.textContent : "Não disponível";
+            }
+            // Event listeners for navigation buttons
+            prevBtn.addEventListener('click', function() {
+                if (currentQuestion > 0) {
+                    showQuestion(currentQuestion - 1);
+                }
+            });
+            nextBtn.addEventListener('click', function() {
+                if (currentQuestion < questions.length - 1) {
+                    showQuestion(currentQuestion + 1);
+                }
+            });
+            // Submit quiz
+            submitQuizBtn.addEventListener('click', function() {
+                endQuiz();
+            });
+            // Restart quiz
+            restartBtn.addEventListener('click', function() {
+                // Reset variables
+                currentQuestion = 0;
+                userAnswers = {};
+                correctAnswers = 0;
+                timeLeft = 180;
+                quizExpired = false;
+                quizTimer.textContent = "03:00";
+                // Clear timer
+                clearInterval(timerInterval);
+                // Reset all options
+                document.querySelectorAll('.option').forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                // Hide all feedback
+                document.querySelectorAll('.feedback').forEach(feedback => {
+                    feedback.style.display = 'none';
+                });
+                // Hide failed banner
+                failedBanner.style.display = 'none';
+                // Hide study reminder
+                studyReminder.style.display = 'none';
+                // Hide results container
+                resultsContainer.style.display = 'none';
+                // Show start quiz container
+                startQuizContainer.style.display = 'block';
+                // Hide quiz container and controls
+                quizContainer.style.display = 'none';
+                quizControls.style.display = 'none';
+                quizTimerContainer.style.display = 'none';
+                // Reset to first question (but don't show it yet)
+                questions.forEach((question, i) => {
+                    if (i === 0) {
+                        question.classList.remove('active');
+                    } else {
+                        question.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
